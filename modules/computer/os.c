@@ -531,6 +531,33 @@ static void get_zswap_info(OperatingSystem *os)
         "/sys/module/zswap/parameters", "accept_threshold_percent");
 }
 
+static void get_ksm_info(OperatingSystem *os)
+{
+    char *val;
+
+    if (!g_file_test("/sys/kernel/mm/ksm/", G_FILE_TEST_EXISTS)) {
+        memset(&os->ksm, 0, sizeof(os->ksm));
+        os->ksm.enabled = FALSE;
+        return;
+    }
+
+    os->ksm.run = h_sysfs_read_int("/sys/kernel/mm/ksm", "run");
+    os->ksm.use_zero_pages =
+        h_sysfs_read_int("/sys/kernel/mm/ksm", "use_zero_pages");
+    os->ksm.pages_scanned =
+        h_sysfs_read_long("/sys/kernel/mm/ksm", "pages_scanned");
+    os->ksm.pages_skipped =
+        h_sysfs_read_long("/sys/kernel/mm/ksm", "pages_skipped");
+    os->ksm.pages_shared =
+        h_sysfs_read_long("/sys/kernel/mm/ksm", "pages_shared");
+    os->ksm.pages_unshared =
+        h_sysfs_read_long("/sys/kernel/mm/ksm", "pages_unshared");
+    os->ksm.pages_to_scan =
+        h_sysfs_read_long("/sys/kernel/mm/ksm", "pages_to_scan");
+
+    os->ksm.enabled = TRUE;
+}
+
 OperatingSystem *
 computer_get_os(void)
 {
@@ -575,6 +602,7 @@ computer_get_os(void)
     }
 
     get_zswap_info(os);
+    get_ksm_info(os);
 
     return os;
 }

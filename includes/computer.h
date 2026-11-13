@@ -124,6 +124,17 @@ struct _OperatingSystem {
         gboolean shrinker_enabled;
         gboolean enabled;
     } zswap;
+
+    struct {
+        int run;
+        int use_zero_pages;
+        unsigned long pages_scanned;
+        unsigned long pages_skipped;
+        unsigned long pages_shared;
+        unsigned long pages_unshared;
+        unsigned long pages_to_scan;
+        gboolean enabled;
+    } ksm;
 };
 
 struct _MemoryInfo {

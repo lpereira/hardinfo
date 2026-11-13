@@ -593,58 +593,83 @@ gchar *callback_os(void)
                                                   computer->os->distroid))
                       : NULL;
     distro = computer->os->distrocode
-                      ? idle_free(g_strdup_printf("%s (%s)",
-                                  computer->os->distro, computer->os->distrocode))
-                      : computer->os->distro;
+                 ? idle_free(g_strdup_printf("%s (%s)", computer->os->distro,
+                                             computer->os->distrocode))
+                 : computer->os->distro;
 
-    struct InfoGroup *version_group =
-    info_add_group(
+    struct InfoGroup *version_group = info_add_group(
         info, _("Version"), info_field(_("Kernel"), computer->os->kernel),
         info_field(_("Command Line"), computer->os->kcmdline ?: _("Unknown")),
         info_field(_("Version"), computer->os->kernel_version),
         info_field(_("C Library"), computer->os->libc),
-        info_field(_("Distribution"), distro,
-                   .value_has_vendor = TRUE,
+        info_field(_("Distribution"), distro, .value_has_vendor = TRUE,
                    .icon = distro_icon),
         info_field_last());
 
     if (computer->os->distro_flavor) {
-        info_group_add_field(version_group,
+        info_group_add_field(
+            version_group,
             info_field(_("Spin/Flavor"), computer->os->distro_flavor->name,
-                .value_has_vendor = TRUE,
-                .icon = computer->os->distro_flavor->icon) );
+                       .value_has_vendor = TRUE,
+                       .icon = computer->os->distro_flavor->icon));
     }
 
     info_add_group(info, _("Current Session"),
-        info_field(_("Computer Name"), computer->os->hostname),
-        info_field(_("User Name"), computer->os->username),
-        info_field(_("Language"), computer->os->language),
-        info_field(_("Home Directory"), computer->os->homedir),
-        info_field(_("Desktop Environment"), computer->os->desktop),
-        info_field_last());
+                   info_field(_("Computer Name"), computer->os->hostname),
+                   info_field(_("User Name"), computer->os->username),
+                   info_field(_("Language"), computer->os->language),
+                   info_field(_("Home Directory"), computer->os->homedir),
+                   info_field(_("Desktop Environment"), computer->os->desktop),
+                   info_field_last());
 
     info_add_group(info, _("Misc"), info_field_update(_("Uptime"), 1000),
                    info_field_update(_("Load Average"), 10000),
                    info_field_last());
 
     if (computer->os->zswap.enabled) {
-        info_add_group(info, _("Memory Compression (ZSwap)"),
-                       info_field(_("Compression"),
-                           computer->os->zswap.compressor ? : _("N/A")),
-                       info_field(_("Shrinker Enabled"),
-                           computer->os->zswap.shrinker_enabled ? _("Yes") : _("No")),
-                       info_field(_("Maximum Pool Percent"),
-                           idle_free(
-                               g_strdup_printf("%d%%", computer->os->zswap.max_pool_percent)
-                           )),
-                       info_field(_("Accept Threshold Percent"),
-                           idle_free(
-                               g_strdup_printf("%d%%", computer->os->zswap.accept_threshold_percent)
-                           )),
-                       info_field_last());
+        info_add_group(
+            info, _("Memory Compression (ZSwap)"),
+            info_field(_("Compression"),
+                       computer->os->zswap.compressor ?: _("N/A")),
+            info_field(_("Shrinker Enabled"),
+                       computer->os->zswap.shrinker_enabled ? _("Yes")
+                                                            : _("No")),
+            info_field(_("Maximum Pool Percent"),
+                       idle_free(g_strdup_printf(
+                           "%d%%", computer->os->zswap.max_pool_percent))),
+            info_field(
+                _("Accept Threshold Percent"),
+                idle_free(g_strdup_printf(
+                    "%d%%", computer->os->zswap.accept_threshold_percent))),
+            info_field_last());
     } else {
         info_add_group(info, _("Memory Compression (ZSwap)"),
                        info_field(_("Compression"), _("Disabled")),
+                       info_field_last());
+    }
+
+    if (computer->os->ksm.enabled) {
+        info_add_group(
+            info, _("Kernel Samepage Merging"),
+            info_field(_("Running"),
+                       computer->os->ksm.run == 0 ? _("No") : _("Yes")),
+            info_field(_("Use zero pages"),
+                       computer->os->ksm.use_zero_pages == 0 ? _("No")
+                                                             : _("Yes")),
+            info_field(_("Pages scanned"),
+                idle_free(g_strdup_printf("%ld", computer->os->ksm.pages_scanned))),
+            info_field(_("Pages skipped"),
+                idle_free(g_strdup_printf("%ld", computer->os->ksm.pages_skipped))),
+            info_field(_("Pages shared"),
+                idle_free(g_strdup_printf("%ld", computer->os->ksm.pages_shared))),
+            info_field(_("Pages unshared"),
+                idle_free(g_strdup_printf("%ld", computer->os->ksm.pages_unshared))),
+            info_field(_("Pages to scan"),
+                idle_free(g_strdup_printf("%ld", computer->os->ksm.pages_to_scan))),
+            info_field_last());
+    } else {
+        info_add_group(info, _("Kernel Samepage Merging"),
+                       info_field(_("Running"), _("Disabled")),
                        info_field_last());
     }
 
