@@ -3,15 +3,14 @@
 # This file is distributed under the same license as the hardinfo package.
 # Daniel Nylander <po@danielnylander.se>, 2025.
 #
-#, fuzzy
 msgid ""
 msgstr ""
-"Project-Id-Version: \n"
+"Project-Id-Version: hardinfo\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2019-10-24 15:16-0500\n"
-"PO-Revision-Date: 2025-10-07 19:57+0200\n"
-"Last-Translator: Daniel Nylander <github@danielnylander.se>\n"
-"Language-Team: \n"
+"PO-Revision-Date: 2026-11-27 17:30+0100\n"
+"Last-Translator: Daniel Nylander <po@danielnylander.se>\n"
+"Language-Team: Swedish\n"
 "Language: sv\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
@@ -21,11 +20,11 @@ msgstr ""
 
 #: hardinfo/cpu_util.c:30
 msgid "Little Endian"
-msgstr "Lilla Endian"
+msgstr "Little-endian"
 
 #: hardinfo/cpu_util.c:32
 msgid "Big Endian"
-msgstr "Big Endian"
+msgstr "Big-endian"
 
 #: hardinfo/cpu_util.c:184 hardinfo/cpu_util.c:195 modules/devices/gpu.c:200
 msgid "Frequency Scaling"
